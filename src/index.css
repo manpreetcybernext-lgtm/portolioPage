@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Outlined Text */
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+}
+
+.text-stroke:hover {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.85);
+  transition: -webkit-text-stroke 0.3s ease;
+}
+
+/* Hide Scrollbar helper utilities */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Fluid easing curve for luxury slides */
+.ease-in-out-expo {
+  transition-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* Custom Keyframe Animations */
+
+/* 1. Staggered Character reveal (SplitType equivalent) */
+@keyframes split-char-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) rotate(8deg);
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.animate-split-char {
+  animation: split-char-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2. Seamless Scrolling Marquee loop */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  animation: marquee-scroll 25s linear infinite;
+}
+
+/* 3. Mesh Gradient Blob 1 - Organic morph & flow */
+@keyframes blob-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(60px, -50px) scale(1.15) rotate(120deg);
+  }
+  66% {
+    transform: translate(-40px, 40px) scale(0.9) rotate(240deg);
+  }
+}
+
+.animate-mesh-blob-1 {
+  animation: blob-1 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 4. Mesh Gradient Blob 2 */
+@keyframes blob-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  40% {
+    transform: translate(-50px, 60px) scale(0.85) rotate(-90deg);
+  }
+  70% {
+    transform: translate(40px, -40px) scale(1.2) rotate(180deg);
+  }
+}
+
+.animate-mesh-blob-2 {
+  animation: blob-2 24s infinite alternate ease-in-out;
+}
+
+/* 5. Mesh Gradient Blob 3 */
+@keyframes blob-3 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(30px, 30px) scale(1.1);
+  }
+}
+
+.animate-mesh-blob-3 {
+  animation: blob-3 15s infinite alternate ease-in-out;
+}
+
+/* 6. Form Input Validation Shake */
+@keyframes shake-vibrate {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-8px); }
+  30%, 60%, 90% { transform: translateX(8px); }
+}
+
+.animate-shake {
+  animation: shake-vibrate 0.5s ease-in-out;
+}
+
+/* 7. Subtle Fade In transition */
+@keyframes fade-in-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-scale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 8. Slide Up transition */
+@keyframes slide-up-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up-reveal 1.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Global document customizations */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+body {
+  background-color: #080808;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Custom smooth-scroll container with native CSS scroll snap */
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* Accounts for floating fixed navbar so headings align beautifully */
+}
+
+/* Snap alignment for all major sections */
+#hero,
+#about,
+#skills,
+#projects,
+#timeline,
+#testimonials,
+#blog,
+#contact {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* Snap alignment for the footer at the bottom of the viewport */
+#footer {
+  scroll-snap-align: end;
+  scroll-snap-stop: normal;
+}
